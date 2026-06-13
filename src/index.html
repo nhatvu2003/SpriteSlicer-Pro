@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SpriteCut - Professional Sprite Sheet Slicer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <div class="titlebar" role="region" aria-label="Window controls">
+    <div class="app-logo">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 2h10l4 4v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6l4-4z"/><path d="M7 2v4h10V2"/><path d="M3 6h18"/><path d="M14 11h3l-4 4-4-4h3V7h2v4z"/></svg>
+      <span class="app-title">SpriteCut <span class="version-tag">Pro</span></span>
+    </div>
+    <div class="window-controls">
+      <button id="btn-min" class="ctrl-btn" title="Minimize"><svg width="10" height="1" viewBox="0 0 10 1"><rect width="10" height="1" fill="currentColor"/></svg></button>
+      <button id="btn-max" class="ctrl-btn" title="Maximize"><svg width="10" height="10" viewBox="0 0 10 10"><rect x="1" y="1" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
+      <button id="btn-close" class="ctrl-btn close-hover" title="Close"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1,1 L9,9 M9,1 L1,9" stroke="currentColor" stroke-width="1.2"/></svg></button>
+    </div>
+  </div>
+
+  <main class="app-container">
+    <div id="drop-zone" class="drop-zone-overlay">Drop image to import</div>
+    
+    <aside class="inspector">
+      <div class="inspector-header">PROPERTIES</div>
+      <div class="inspector-scroll">
+        <section class="inspector-section">
+          <div class="section-title">Source</div>
+          <div class="file-input-wrapper">
+            <label for="sprite-input" class="pro-btn primary full-width">Import Sprite Sheet</label>
+            <input type="file" id="sprite-input" accept="image/*" hidden />
+          </div>
+          <div class="info-row mt-10">
+            <span class="info-label">Info:</span>
+            <span id="image-info-text" class="info-value">No image loaded</span>
+          </div>
+          <button id="btn-clear-all" class="pro-btn ghost full-width mt-10" onclick="location.reload()">Reset Session</button>
+        </section>
+
+        <section class="inspector-section">
+          <div class="section-title">Slicing Settings</div>
+          <div class="panel-row">
+            <label>Method</label>
+            <select id="slice-type" class="pro-select">
+              <option value="auto">Smart Auto Detect</option>
+              <option value="grid">Fixed Grid</option>
+            </select>
+          </div>
+
+          <div id="grid-settings" class="sub-settings" style="display: none;">
+            <div class="multi-input">
+              <div class="input-with-label"><span>W</span><input type="number" id="w" value="32"></div>
+              <div class="input-with-label"><span>H</span><input type="number" id="h" value="32"></div>
+            </div>
+            <div class="multi-input">
+              <div class="input-with-label"><span>X</span><input type="number" id="off-x" value="0"></div>
+              <div class="input-with-label"><span>Y</span><input type="number" id="off-y" value="0"></div>
+            </div>
+            <div class="multi-input">
+              <div class="input-with-label"><span>PX</span><input type="number" id="pad-x" value="0"></div>
+              <div class="input-with-label"><span>PY</span><input type="number" id="pad-y" value="0"></div>
+            </div>
+          </div>
+          
+          <button id="btn-apply-slice" class="pro-btn accent full-width mt-15">Apply Slicing</button>
+        </section>
+
+        <section class="inspector-section actions">
+          <div class="section-title">Export</div>
+          <button id="btn-save" class="pro-btn success full-width">Export All Sprites</button>
+        </section>
+      </div>
+    </aside>
+
+    <section class="workspace">
+      <div class="canvas-controls">
+        <button id="btn-reset-zoom" title="Reset Zoom">Reset</button>
+        <div class="v-divider"></div>
+        <span id="zoom-display">100%</span>
+        <div class="v-divider"></div>
+        <span id="sprite-count-display">0 Sprites</span>
+      </div>
+      
+      <div id="preview-area">
+        <div class="empty-state">
+          <div class="upload-icon">↑</div>
+          <p>Drag and drop sprite sheet</p>
+          <small>Supports PNG, JPG, WebP</small>
+            <small style="margin-top: 10px; opacity: 0.5;">Tip: Right-click on a slice to remove it</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="status-bar">
+    <div id="status-message" class="status-text">Ready</div>
+  </footer>
+
+  <script type="module" src="/src/renderer.ts"></script>
+</body>
+</html>

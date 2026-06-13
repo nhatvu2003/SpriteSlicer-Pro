@@ -1,0 +1,176 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>SpriteSlicer Pro</title>
+    <meta name="description" content="Professional sprite sheet slicer">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div class="titlebar" role="region" aria-label="Window controls">
+      <div class="app-logo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="url(#logo-grad)" stroke-width="2">
+          <defs>
+            <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8b5cf6" />
+              <stop offset="100%" stop-color="#3b82f6" />
+            </linearGradient>
+          </defs>
+          <path d="M7 2h10l4 4v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6l4-4z"/><path d="M7 2v4h10V2"/><path d="M3 6h18"/><path d="M14 11h3l-4 4-4-4h3V7h2v4z"/>
+        </svg>
+        <span class="app-title">SpriteSlicer</span><span class="version-tag">Pro</span>
+      </div>
+      <div class="titlebar-center">
+        <button id="btn-lang" class="lang-toggle" title="Switch language">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="lang-label">VI</span>
+        </button>
+      </div>
+      <div class="window-controls">
+        <button id="btn-min" class="ctrl-btn" title="Minimize"><svg width="10" height="1" viewBox="0 0 10 1"><rect width="10" height="1" fill="currentColor"/></svg></button>
+        <button id="btn-max" class="ctrl-btn" title="Maximize"><svg width="10" height="10" viewBox="0 0 10 10"><rect x="1" y="1" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
+        <button id="btn-close" class="ctrl-btn close-hover" title="Close"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1,1 L9,9 M9,1 L1,9" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      </div>
+    </div>
+
+    <div class="app-container">
+      <div id="drop-zone" class="drop-zone-overlay">
+        <div class="drop-content">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <p data-i18n="drop_image">Drop image to import</p>
+        </div>
+      </div>
+      
+      <main class="workspace">
+        <header class="main-header">
+          <div class="header-left">
+            <div class="file-input-wrapper">
+              <button class="pro-btn primary-grad" onclick="document.getElementById('sprite-input').click()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span data-i18n="import_image">Import Image</span>
+              </button>
+              <input type="file" id="sprite-input" accept="image/*" style="display:none;" />
+            </div>
+          </div>
+          <div class="header-right">
+            <button id="btn-save" class="pro-btn success-grad">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              <span data-i18n="export_sprites">Export Sprites</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="workspace-content">
+          <div id="preview-area" class="preview-area canvas-viewport" role="region" aria-label="Image preview">
+            <div class="canvas-controls glass-panel">
+              <button id="btn-reset-zoom" title="Reset Zoom">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              </button>
+              <div class="v-divider"></div>
+              <span id="zoom-display">100%</span>
+            </div>
+            <div class="empty-state">
+              <div class="upload-icon">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+              <p data-i18n="empty_title">Drag and drop sprite sheet</p>
+              <small data-i18n="empty_sub">Supports PNG, JPG, WebP</small>
+            </div>
+          </div>
+
+          <aside class="inspector">
+            <div class="inspector-header" data-i18n="properties">PROPERTIES</div>
+            <div class="inspector-scroll">
+              <div class="inspector-section">
+                <div class="section-title" data-i18n="slice_settings">Slice Settings</div>
+                <div class="panel-row">
+                  <label data-i18n="method">Method</label>
+                  <div class="select-wrapper">
+                    <select id="slice-type" class="pro-input">
+                      <option value="auto" data-i18n="method_auto">Automatic (Alpha)</option>
+                      <option value="grid" data-i18n="method_grid">Grid By Cell Size</option>
+                      <option value="manual" data-i18n="method_manual">Manual Draw</option>
+                    </select>
+                    <svg class="select-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                  </div>
+                </div>
+                <div id="auto-settings" class="sub-settings glass-panel">
+                  <div class="panel-row">
+                    <label><span data-i18n="alpha_threshold">Alpha Threshold</span>: <span id="alpha-val" style="color: var(--accent-primary); font-weight: bold;">10</span></label>
+                    <input type="range" id="alpha-threshold" min="1" max="255" value="10" class="pro-range full-width">
+                  </div>
+                  <div class="panel-row">
+                    <label data-i18n="min_size">Min Size (px)</label>
+                    <input type="number" id="min-size" value="4" class="pro-input">
+                  </div>
+                  <div class="panel-row">
+                    <label data-i18n="extrude_pad">Extrude / Pad</label>
+                    <input type="number" id="auto-pad" value="0" class="pro-input">
+                  </div>
+                </div>
+                <div id="grid-settings" class="sub-settings glass-panel" style="display: none;">
+                  <div class="panel-row">
+                    <label data-i18n="cell_size">Cell Size</label>
+                    <div class="multi-input">
+                      <div class="input-with-label"><span>W</span><input type="number" id="w" value="32" class="pro-input"></div>
+                      <div class="input-with-label"><span>H</span><input type="number" id="h" value="32" class="pro-input"></div>
+                    </div>
+                  </div>
+                  <div class="panel-row">
+                    <label data-i18n="offset">Offset</label>
+                    <div class="multi-input">
+                      <div class="input-with-label"><span>X</span><input type="number" id="off-x" value="0" class="pro-input"></div>
+                      <div class="input-with-label"><span>Y</span><input type="number" id="off-y" value="0" class="pro-input"></div>
+                    </div>
+                  </div>
+                  <div class="panel-row">
+                    <label data-i18n="padding">Padding</label>
+                    <div class="multi-input">
+                      <div class="input-with-label"><span>X</span><input type="number" id="pad-x" value="0" class="pro-input"></div>
+                      <div class="input-with-label"><span>Y</span><input type="number" id="pad-y" value="0" class="pro-input"></div>
+                    </div>
+                  </div>
+                </div>
+                <div id="manual-settings" class="sub-settings glass-panel" style="display: none;">
+                  <div class="panel-row">
+                    <div class="manual-tips">
+                      <div class="tip-row"><kbd>LMB</kbd><span data-i18n="tip_draw">Draw a custom slice</span></div>
+                      <div class="tip-row"><kbd>RMB</kbd><span data-i18n="tip_delete">Delete hovered slice</span></div>
+                      <div class="tip-row"><kbd>Space</kbd><span data-i18n="tip_pan">Pan the view</span></div>
+                      <div class="tip-row"><kbd>Scroll</kbd><span data-i18n="tip_zoom">Zoom in / out</span></div>
+                    </div>
+                  </div>
+                </div>
+                <button id="btn-apply-slice" class="pro-btn primary-outline full-width mt-15">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  <span data-i18n="apply_slicing">Apply Slicing</span>
+                </button>
+              </div>
+
+              <div class="inspector-section">
+                <div class="section-title" data-i18n="image_info">Image Info</div>
+                <div class="info-card glass-panel">
+                  <div class="info-row">
+                    <span class="info-label" data-i18n="resolution">Resolution</span>
+                    <span id="image-info-text" class="info-value">--</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="status-bar">
+        <div id="status-message" class="status-text" data-i18n="status_ready">Ready</div>
+        <div class="status-right">
+          <div class="badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            <span id="sprite-count-display">0 Sprites</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/renderer.ts"></script>
+  </body>
+</html>
